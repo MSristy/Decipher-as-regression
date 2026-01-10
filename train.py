@@ -75,13 +75,13 @@ def train():
     config = GPT2Config(
         vocab_size=len(tokenizer.vocab) + 10, 
         n_positions=512,
-        n_layer=6,      
-        n_head=8,
-        n_embd=512
+        n_layer=12,      
+        n_head=12,
+        n_embd=768
     )
     model = GPT2LMHeadModel(config).to(device)
 
-    optimizer = AdamW(model.parameters(), lr=1e-4, weight_decay=0.01)
+    optimizer = AdamW(model.parameters(), lr=5e-5, weight_decay=0.01)
 
     print("Starting Training...")
     model.train()
